@@ -31,6 +31,7 @@
   "amended_from",
   "is_created_using_pos",
   "pos_closing_entry",
+  "has_subcontracted",
   "accounting_dimensions_section",
   "cost_center",
   "dimension_col_break",
@@ -2228,6 +2229,14 @@
    "fieldtype": "Data",
    "is_virtual": 1,
    "label": "Last Scanned Warehouse"
+  },
+  {
+   "default": "0",
+   "fieldname": "has_subcontracted",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Has Subcontracted",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
@@ -2241,7 +2250,7 @@
    "link_fieldname": "consolidated_invoice"
   }
  ],
- "modified": "2025-08-04 19:20:28.732039",
+ "modified": "2025-09-03 21:44:47.114025",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Sales Invoice",

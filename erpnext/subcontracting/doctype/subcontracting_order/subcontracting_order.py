@@ -253,7 +253,7 @@ class SubcontractingOrder(SubcontractingController):
 				item = frappe.get_doc("Item", si.fg_item)
 
 				po_item = frappe.get_doc("Purchase Order Item", si.purchase_order_item)
-				available_qty = po_item.qty - po_item.subcontracted_quantity
+				available_qty = po_item.qty - po_item.subcontracted_qty
 
 				if available_qty == 0:
 					continue
@@ -339,10 +339,10 @@ class SubcontractingOrder(SubcontractingController):
 	def update_subcontracted_quantity_in_po(self, cancel=False):
 		for service_item in self.service_items:
 			doc = frappe.get_doc("Purchase Order Item", service_item.purchase_order_item)
-			doc.subcontracted_quantity = (
-				(doc.subcontracted_quantity + service_item.qty)
+			doc.subcontracted_qty = (
+				(doc.subcontracted_qty + service_item.qty)
 				if not cancel
-				else (doc.subcontracted_quantity - service_item.qty)
+				else (doc.subcontracted_qty - service_item.qty)
 			)
 			doc.save()
 
